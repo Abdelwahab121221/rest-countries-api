@@ -1,27 +1,43 @@
-import React from "react";
-import "../style/App.css";
-import "../style/all.css";
-import { useState, useEffect } from "react";
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
 function Header() {
-  const [mode, setMode] = useState(() => {
-    return localStorage.getItem("mode") || "light";
-  });
+  const [mode, setMode] = useState("light");
+  const [ready, setReady] = useState(false);
+
   useEffect(() => {
+    const savedMode = localStorage.getItem("mode");
+    if (savedMode === "dark") {
+      setMode("dark");
+      document.body.classList.add("dark");
+    }
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
     localStorage.setItem("mode", mode);
-    document.body.classList.remove(mode === "light" ? "dark" : "light");
-    document.body.classList.add(mode === "light" ? "light" : "dark");
-  }, [mode]);
+    document.body.classList.toggle("dark", mode === "dark");
+    document.body.classList.toggle("light", mode === "light");
+  }, [mode, ready]);
+
   return (
     <header>
-      <h1>Where in the world?</h1>
-      <div
+      <Link href="/" className="site-title">
+        <h1>Where in the world?</h1>
+      </Link>
+      <button
+        type="button"
         onClick={() => {
           setMode(mode === "light" ? "dark" : "light");
         }}
         className="dark"
+        aria-pressed={mode === "dark"}
       >
         <i className="fa fa-moon"></i> Dark Mode
-      </div>
+      </button>
     </header>
   );
 }

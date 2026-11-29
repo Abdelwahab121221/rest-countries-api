@@ -16,7 +16,7 @@
 body {
   font-family: "Nunito Sans", sans-serif;
 }
-#root {
+.app-shell {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -50,9 +50,17 @@ header h1 {
   font-weight: bold;
   margin: 10px 0;
 }
+header .site-title {
+  color: var(--text);
+  text-decoration: none;
+}
 header .dark {
   font-size: 20px;
   cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
 }
 header .dark i {
   margin-right: 5px;
@@ -119,8 +127,11 @@ header .dark i {
   color: var(--text);
   transition: 0.3s;
   border-radius: 6px;
+  border: none;
+  text-align: left;
+  font: inherit;
 }
-.content .search-filter .filter .choose-Region h4 {
+.content .search-filter .filter .choose-Region .region-label {
   font-size: 16px;
   margin-right: 20px;
 }
@@ -137,10 +148,24 @@ header .dark i {
   transition: 0.3s;
   width: 200px;
 }
+.content .search-filter .filter ul.open {
+  z-index: 1;
+  transform: translateY(6px);
+}
 .content .search-filter .filter ul li {
   cursor: pointer;
   padding: 10px;
   transition: 0.3s;
+}
+.content .search-filter .filter ul li button {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
 }
 .content .search-filter .filter ul li:hover {
   background-color: var(--Dark-Gray);
@@ -161,6 +186,8 @@ header .dark i {
   cursor: pointer;
   transition: 0.6s;
   background-color: var(--Elements);
+  color: inherit;
+  text-decoration: none;
 }
 .content .countries .country:hover {
   scale: 1.1;
@@ -216,6 +243,7 @@ header .dark i {
   padding: 8%;
 }
 .Country .back {
+  display: inline-block;
   padding: 10px 30px;
   cursor: pointer;
   color: var(--text);
@@ -224,6 +252,7 @@ header .dark i {
   margin-bottom: 8%;
   border-radius: 5px;
   border: none;
+  text-decoration: none;
 }
 .Country .back:hover i {
   animation: arrow 0.5s infinite;
@@ -288,6 +317,15 @@ header .dark i {
   color: var(--Dark-Gray);
   cursor: pointer;
 }
+.Country .country-data .text .borders > span a {
+  background-color: var(--Elements);
+  padding: 3px 20px;
+  border-radius: 6px;
+  box-shadow: 0px 0px 5px 0px black;
+  color: var(--Dark-Gray);
+  cursor: pointer;
+  text-decoration: none;
+}
 @media (max-width: 650px) {
   .Country .country-data {
     flex-direction: column;
@@ -323,4 +361,24 @@ header .dark i {
   100% {
     transform: translateX(100%);
   }
+}
+.not-found {
+  color: var(--text);
+  padding: 8%;
+  text-align: center;
+}
+.not-found p {
+  margin: 20px 0;
+}
+.not-found a,
+.not-found button {
+  color: var(--text);
+  background: var(--Elements);
+  border: 0;
+  border-radius: 5px;
+  box-shadow: 0 0 10px 0 black;
+  cursor: pointer;
+  display: inline-block;
+  padding: 10px 20px;
+  text-decoration: none;
 }

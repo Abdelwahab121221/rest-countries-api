@@ -46,6 +46,7 @@ Users should be able to:
 - CSS Grid
 - Mobile-first workflow
 - [React](https://reactjs.org/) - JS library
+- [Next.js](https://nextjs.org/) - server-rendered React framework
 
 ### What I learned
 
@@ -63,3 +64,14 @@ I think in the feature I can add more details in country page.
 
 ## Acknowledgments
 Read the documentation very well.
+
+## Server-rendering and Vercel
+
+The app uses Next.js App Router. Country data is fetched on the server, rendered into the initial HTML, and cached for one hour. `vercel.json` pins Vercel's framework and local/build commands to Next.js so an older Create React App setting in Vercel project settings cannot override them.
+
+1. Import this repository into Vercel.
+2. Add `REST_COUNTRIES_API_TOKEN` to the Development, Preview, and Production environments in the Vercel project settings.
+3. Use `npm run dev` for local Next.js development with `.env.local`, or `npx vercel dev` to test with Vercel's Development environment.
+4. Deploy with Vercel's default Next.js build settings.
+
+For local development without Vercel, add `REST_COUNTRIES_API_TOKEN=your_rotated_api_key` to the ignored `.env.local` file. Never use a `NEXT_PUBLIC_` prefix for this token; that would expose it to browsers. Revoke and replace any API key that has been shared publicly.
